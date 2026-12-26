@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhinav Botlaguduru — Software Engineer</title>
+<meta name="description" content="Portfolio of Abhinav Botlaguduru — backend systems and LLM applications. Suraksha Setu, AgriSathi, Kirana Kare, skfolio open source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="noise-overlay"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">AB<span class="dot">.</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#opensource">Open Source</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <p class="hero-kicker reveal">Bengaluru, India — CS (Data Science), MAHE</p>
+    <h1 class="hero-title reveal">
+      I build backend systems <br> around <span class="accent">untrusted LLMs</span>.
+    </h1>
+    <p class="hero-sub reveal">
+      Hi, I'm Abhinav — I design the architecture, let a model do the fuzzy part, and let code and a human catch what it gets wrong.
+      Insurance claims, voice crop advisory, and shop ledgers that can't lie.
+    </p>
+    <div class="hero-actions reveal">
+      <a href="#work" class="btn btn-primary">See the work</a>
+      <a href="https://github.com/abhib05" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="stat"><span class="stat-num">3</span><span class="stat-label">Shipped projects</span></div>
+      <div class="stat"><span class="stat-num">90+</span><span class="stat-label">Automated tests on Suraksha Setu</span></div>
+      <div class="stat"><span class="stat-num">#403</span><span class="stat-label">Merged PR in skfolio</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="section" id="work">
+    <div class="section-head reveal">
+      <span class="section-tag">01 — Selected Work</span>
+      <h2>Projects</h2>
+    </div>
+
+    <article class="project reveal">
+      <div class="project-media mono">
+        <pre>consent → interview → documents
+→ discovery → eligibility
+→ reviewer check → filing
+→ submit → payout / appeal</pre>
+      </div>
+      <div class="project-body">
+        <span class="project-index">01</span>
+        <h3>Suraksha Setu</h3>
+        <p class="project-tagline">A personalised insurance claims agent — because families often don't know they're owed a payout.</p>
+        <p class="project-desc">
+          When someone dies, their family is often entitled to insurance they never claim, because a small premium was quietly
+          auto-debited from a bank account for years. Suraksha Setu interviews the family, reads their documents, works out
+          which covers apply, fills the claim forms, and tracks the claim to payout — with a human reviewer approving every
+          step before anything is submitted.
+        </p>
+        <ul class="project-points">
+          <li>Temporal-orchestrated workflows: durable, retried, never submits a claim twice (idempotency keys)</li>
+          <li>Personal data encrypted at rest; every action written to a hash-chained, tamper-evident audit log</li>
+          <li>A rules engine with three-valued logic (eligible / not eligible / <em>unknown</em>) — the model never decides eligibility, it only assists</li>
+          <li>Backed by 90+ automated tests across 135 test cases</li>
+        </ul>
+        <div class="project-tags">
+          <span>Python</span><span>FastAPI</span><span>Temporal</span><span>PostgreSQL</span><span>Alembic</span><span>Docker</span><span>React</span><span>TypeScript</span><span>LLM</span>
+        </div>
+        <a href="https://github.com/abhib05/Suraksha_Setu_Insurance_Agent" target="_blank" rel="noopener" class="project-link">View repository ↗</a>
+      </div>
+    </article>
+
+    <article class="project reverse reveal">
+      <div class="project-media mono">
+        <pre>speech → enrich (district,
+soil, rainfall, season)
+→ retrieve (BM25 + hybrid)
+→ score &lt; 0.45 ? refer : LLM
+→ cite → speak</pre>
+      </div>
+      <div class="project-body">
+        <span class="project-index">02</span>
+        <h3>AgriSathi</h3>
+        <p class="project-tagline">A voice crop-advisory assistant for farmers who can't read English or Hindi farming guides.</p>
+        <p class="project-desc">
+          A farmer asks a crop question by voice and hears an answer spoken back. Every answer is retrieved from government
+          and research farming documents and cites its source — if the system isn't confident enough, it says so plainly and
+          refers the farmer to their local agriculture office instead of guessing.
+        </p>
+        <ul class="project-points">
+          <li>Retrieval-augmented generation over ~1,700 chunks from TNAU, ICAR, PAU, IRRI and FAO documents</li>
+          <li>Hybrid retrieval: weighted cosine similarity + BM25 keyword scoring, boosted by matching state/soil</li>
+          <li>Confidence threshold refers low-certainty answers to a human extension officer rather than hallucinating</li>
+        </ul>
+        <div class="project-tags">
+          <span>Python</span><span>FastAPI</span><span>JavaScript</span><span>RAG</span><span>LLM</span>
+        </div>
+        <a href="https://github.com/abhib05/RAG_Voice_Assistant" target="_blank" rel="noopener" class="project-link">View repository ↗</a>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-media mono">
+        <pre>mic → speech-to-text
+→ LLM extractor → validate
+→ catalog match → basket
+→ UPI match (0.80 conf.)
+→ append-only ledger</pre>
+      </div>
+      <div class="project-body">
+        <span class="project-index">03</span>
+        <h3>Kirana Kare</h3>
+        <p class="project-tagline">The ledger that listens — voice-powered bookkeeping for kirana shop owners.</p>
+        <p class="project-desc">
+          A UPI soundbox announces "₹150 received" but never says what for, and credit still lives in a paper notebook.
+          Kirana Kare listens at the counter, turns speech into a basket of items, automatically matches the UPI payment
+          to the right basket, and keeps a permanent, append-only ledger that drives credit balances, stock levels and
+          supplier restock drafts.
+        </p>
+        <ul class="project-points">
+          <li>Confidence-scored payment matching — <strong>80.7% auto-matched at 99.44% precision</strong> on held-out synthetic data</li>
+          <li>Append-only ledger: mistakes are fixed by reversal entries, balances derived from a SQL view so they can't drift</li>
+          <li>Extraction guardrails so the model can't silently turn ₹500 into ₹50,000 — every amount is checked against what was actually said</li>
+        </ul>
+        <div class="project-tags">
+          <span>React</span><span>TypeScript</span><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>Speech-to-Text</span><span>LLM</span>
+        </div>
+        <a href="https://github.com/abhib05/Kirana-Kare" target="_blank" rel="noopener" class="project-link">View repository ↗</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="section alt" id="experience">
+    <div class="section-head reveal">
+      <span class="section-tag">02 — Experience</span>
+      <h2>Internship</h2>
+    </div>
+    <div class="exp-card reveal">
+      <div class="exp-head">
+        <div>
+          <h3>AI Developer Intern — Zetta Farms</h3>
+          <p class="exp-role">WhatsApp Task Sheet Chatbot</p>
+        </div>
+        <span class="exp-date">Apr 2026 – Jun 2026</span>
+      </div>
+      <p class="project-desc">
+        Built a WhatsApp application where farmers report their day's work in plain language. It extracts 20+ structured
+        details — machinery, harvest, labour, fuel, expenses and more — fills in the company's daily task sheet, and links
+        it to existing farm records. Worked with a team on the full system, including the admin dashboard.
+      </p>
+      <div class="project-tags">
+        <span>Node.js</span><span>Express</span><span>Supabase</span><span>PostgreSQL</span><span>Redis</span><span>OpenAI API</span><span>WhatsApp Cloud API</span><span>React</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="opensource">
+    <div class="section-head reveal">
+      <span class="section-tag">03 — Open Source</span>
+      <h2>Contributions</h2>
+    </div>
+    <div class="exp-card reveal">
+      <div class="exp-head">
+        <div>
+          <h3>skfolio <span class="exp-sub">— Python Portfolio Optimization Library</span></h3>
+          <p class="exp-role">Contributor · Merged Pull Request #403 (feature for issue #172)</p>
+        </div>
+        <span class="exp-date">Oct 2026</span>
+      </div>
+      <p class="project-desc">
+        Added a feature letting users compare several investment strategies on the same historical data in a single call,
+        instead of one call per strategy. Designed the approach with the maintainer and refined it through code review —
+        strategies now run in parallel across a shared worker pool while the time-series splits are computed once and reused,
+        so every strategy is compared on identical windows.
+      </p>
+      <ul class="project-points">
+        <li>Added tests verifying parallel results exactly match running each strategy alone (serial, multiple CV schemes)</li>
+        <li>Discussed the design publicly on the issue tracker before building, and split the work into two scoped PRs</li>
+      </ul>
+      <div class="project-tags">
+        <span>Python</span><span>scikit-learn API</span><span>joblib</span><span>Time-series CV</span>
+      </div>
+      <a href="https://github.com/skfolio/skfolio/pull/403" target="_blank" rel="noopener" class="project-link">View merged PR ↗</a>
+    </div>
+  </section>
+
+  <section class="section alt" id="skills">
+    <div class="section-head reveal">
+      <span class="section-tag">04 — Toolbox</span>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <p>Python, Java, SQL, C</p>
+      </div>
+      <div class="skill-group">
+        <h4>Backend &amp; Cloud</h4>
+        <p>FastAPI, Temporal, Docker, AWS</p>
+      </div>
+      <div class="skill-group">
+        <h4>Databases</h4>
+        <p>PostgreSQL (Supabase), Redis</p>
+      </div>
+      <div class="skill-group">
+        <h4>AI &amp; Data</h4>
+        <p>LLM Integration, RAG, Pandas, NumPy, Scikit-learn</p>
+      </div>
+      <div class="skill-group">
+        <h4>CS Fundamentals</h4>
+        <p>Data Structures, Algorithms, OOP, DBMS, Operating Systems, Computer Networks</p>
+      </div>
+      <div class="skill-group">
+        <h4>Education</h4>
+        <p>B.Tech, Computer Science (Data Science)<br>Manipal Academy of Higher Education, Bengaluru · 2024–2028</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contact">
+    <div class="contact-inner reveal">
+      <span class="section-tag">05 — Get in touch</span>
+      <h2>Let's build something that <br>has to be trusted.</h2>
+      <div class="contact-links">
+        <a href="mailto:abhinavbotlaguduru@gmail.com" class="btn btn-primary">abhinavbotlaguduru@gmail.com</a>
+        <a href="https://github.com/abhib05" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+        <a href="https://linkedin.com/in/abhinav-botlaguduru-8b4992309" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Designed &amp; built by Abhinav Botlaguduru.</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
