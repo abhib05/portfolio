@@ -30,25 +30,26 @@ body {
 
 /* RUBIK'S CUBE BACKDROP */
 .cube-scene {
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   pointer-events: none;
   overflow: hidden;
-  perspective: 2400px;
+  perspective: 2000px;
+  contain: strict;
 }
 
 .rubiks-cube {
-  --cube-size: clamp(300px, 42vw, 620px);
+  --cube-size: clamp(260px, 36vw, 520px);
   width: var(--cube-size);
   height: var(--cube-size);
   position: relative;
   transform-style: preserve-3d;
   animation: cubeSpin 22s linear infinite;
-  filter: drop-shadow(0 40px 90px rgba(0, 0, 0, 0.65));
+  will-change: transform;
 }
 
 .cube-face {
@@ -178,6 +179,7 @@ a { color: inherit; text-decoration: none; }
 .hero-grid {
   position: absolute;
   inset: 0;
+  z-index: 0;
   background-image:
     linear-gradient(to right, var(--border) 1px, transparent 1px),
     linear-gradient(to bottom, var(--border) 1px, transparent 1px);
@@ -189,12 +191,13 @@ a { color: inherit; text-decoration: none; }
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: radial-gradient(ellipse 65% 55% at 50% 38%, rgba(10, 11, 13, 0.82) 0%, rgba(10, 11, 13, 0.55) 45%, rgba(10, 11, 13, 0.15) 100%);
   pointer-events: none;
 }
 .hero-inner {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   max-width: var(--max);
   margin: 0 auto;
   width: 100%;
@@ -276,15 +279,11 @@ a { color: inherit; text-decoration: none; }
   max-width: var(--max);
   margin: 0 auto;
   position: relative;
-  background: rgba(10, 11, 13, 0.82);
-  backdrop-filter: blur(60px) saturate(140%);
-  -webkit-backdrop-filter: blur(60px) saturate(140%);
+  background: var(--bg);
 }
 .section.alt {
   max-width: none;
-  background: rgba(16, 18, 22, 0.86);
-  backdrop-filter: blur(60px) saturate(140%);
-  -webkit-backdrop-filter: blur(60px) saturate(140%);
+  background: var(--bg-alt);
   padding-left: 24px;
   padding-right: 24px;
 }
