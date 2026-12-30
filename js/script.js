@@ -1,3 +1,25 @@
+// Rubik's cube backdrop
+(function buildRubiksCube() {
+  const scene = document.getElementById('cubeScene');
+  if (!scene) return;
+  const colors = ['#ffffff', '#ffd500', '#b71234', '#ff5800', '#0051ba', '#009b48'];
+  const faces = ['front', 'back', 'right', 'left', 'top', 'bottom'];
+  const cube = document.createElement('div');
+  cube.className = 'rubiks-cube';
+  faces.forEach(face => {
+    const faceEl = document.createElement('div');
+    faceEl.className = `cube-face face-${face}`;
+    for (let i = 0; i < 9; i++) {
+      const sticker = document.createElement('div');
+      sticker.className = 'sticker';
+      sticker.style.background = colors[Math.floor(Math.random() * colors.length)];
+      faceEl.appendChild(sticker);
+    }
+    cube.appendChild(faceEl);
+  });
+  scene.appendChild(cube);
+})();
+
 // Nav scroll state
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
